@@ -1,0 +1,27 @@
+#!/bin/sh
+
+# 设置PATCH输出目录
+PROJECT_ROOT=$(git rev-parse --show-toplevel)
+PATCH_ROOT="${PROJECT_ROOT}/../patches"
+
+# 创建 patches 目录（如果不存在）
+mkdir -p "${PATCH_ROOT}"
+
+# 获取当前时间戳
+TIMESTAMP=$(date +"%Y%m%d-%H%M%S")
+TIMESTAMP_DATE=$(date +"%Y%m%d")
+
+# 创建日期文件夹
+TODAY_PATCH_ROOT="${PATCH_ROOT}/${TIMESTAMP_DATE}"
+mkdir -p "${TODAY_PATCH_ROOT}"
+
+# 生成 patch 文件
+git format-patch -1 --output "${TODAY_PATCH_ROOT}/${TIMESTAMP}.patch"
+
+# 检查是否生成成功
+if [ $? -ne 0 ]; then
+    echo "Failed to generate patch file."
+    exit 1
+fi
+
+echo "Patch file generated successfully: ${TODAY_PATCH_ROOT}/${TIMESTAMP}.patch"
